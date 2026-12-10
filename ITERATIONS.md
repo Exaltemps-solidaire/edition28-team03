@@ -212,6 +212,24 @@ Le scénario de `PASSATION.md` décrit **2 clics** pour atteindre le formulaire 
     - `frontend/src/app/back-office/nouveau/page.tsx`, `page.module.css` : déplacement du formulaire d'ajout (ex-`back-office/page.tsx`), titre et lien de retour mis à jour — sert le critère 2.
     - `e2e/demo.spec.ts` : la démo passe désormais par le tableau de bord avant de remplir le formulaire.
 
+## Itération 7 : L'accueil reprend une accroche plus affirmée et un planning hebdomadaire consultable
+
+- **❗️ Hors du format habituel** : demande du développeur en cours de hackathon, à partir d'une maquette HTML qu'il avait fait produire par un autre agent. Codée directement sans repasser par `/planifier-iterations`, à sa demande explicite — journalisée ici après coup pour garder `ITERATIONS.md` à jour.
+- **Dans le périmètre** :
+  - Accroche de l'accueil remplacée par « Déploie tes ailes. » (reprend le slogan déjà utilisé dans la charte et le titre de page).
+  - 3ᵉ carte « En établissement médico-social » sur l'accueil, vers `/contact`.
+  - Nouveau planning hebdomadaire par onglets (jour par jour), converti en composant React depuis la maquette fournie.
+- **Hors périmètre** (✂️, contenus inventés non vérifiés — écarté délibérément) : équipe, actualités/blog, partenaires, témoignages nommés et coordonnées (adresse/téléphone/e-mail) de la maquette fournie, qui ressemblaient à de vraies informations sur l'association sans l'être ; palette et polices externes (Google Fonts) de la maquette, pour rester sur la palette déjà extraite du vrai logo et éviter un risque de CSP qui bloque silencieusement un CDN externe.
+- **Bilan** :
+  - `npm test`, `tsc --noEmit`, `eslint` et `./scripts/verifier-deployabilite.sh` passants (aucune borne).
+  - Construit, poussé et déployé ; `/health` et `/sante` à 200 sur les deux services en local, nouvelle accroche confirmée dans le HTML servi.
+  - Développeur confirme `$URL_PUBLIQUE` en ligne.
+  - **Modifications** :
+    - `frontend/src/app/page.tsx`, `page.module.css` : nouvelle accroche, 3ᵉ carte, section planning.
+    - `frontend/src/app/components/planning-semaine.tsx`, `planning-semaine.module.css` : nouveau composant.
+    - `frontend/src/app/back-office/nouveau/page.tsx` : renommage du composant (`BackOffice` → `AjouterEvenement`) pour lever une confusion de nom avec le tableau de bord ; aucun changement de comportement (le routage `/back-office` ↔ `/back-office/nouveau` était déjà correct).
+    - `e2e/demo.spec.ts` : assertion du titre de l'accueil mise à jour.
+
 ## À venir
 
 1. Persistance réelle du formulaire de contact (stockage en base), reportée depuis la replanification de l'itération 4.
