@@ -1,0 +1,240 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.contenu {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.pageHero {
+  background: linear-gradient(135deg, var(--phenix-jaune) 0%, var(--phenix-orange) 100%);
+  padding: 24px 20px 20px;
+}
+
+.pageHero h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--phenix-fond-sombre);
+  line-height: 1.25;
+}
+
+.pageHero p {
+  font-size: 14px;
+  color: var(--phenix-fond-sombre);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--phenix-rouge-orange);
+  padding: 16px 20px 0;
+}
+
+.section {
+  padding: 28px 20px;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.section + .section {
+  border-top: 1px solid #ebebeb;
+}
+
+.sectionClaire {
+  background: #fff8ee;
+}
+
+.label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--phenix-rouge-orange);
+  margin-bottom: 8px;
+}
+
+.titre {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--phenix-encre);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.section p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--phenix-encre);
+}
+
+.cartes {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.carte {
+  background: var(--phenix-fond);
+  border: 1.5px solid #ebebeb;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 12px rgba(43, 33, 28, 0.12);
+  display: block;
+  color: var(--phenix-encre);
+}
+
+.carte:hover {
+  border-color: var(--phenix-orange);
+}
+
+.carteIcone {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.carte h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.carte p {
+  font-size: 14px;
+  color: #555555;
+  line-height: 1.5;
+}
+
+.carteFleche {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+  color: var(--phenix-rouge-orange);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.temoignage {
+  background: #fff8ee;
+  border-left: 4px solid var(--phenix-orange);
+  border-radius: 0 12px 12px 0;
+  padding: 16px;
+  margin-top: 16px;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--phenix-encre);
+}
+
+.temoignage cite {
+  display: block;
+  margin-top: 8px;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--phenix-rouge-orange);
+}
+
+.impactGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.impactCellule {
+  background: #fff8ee;
+  border-radius: 12px;
+  padding: 16px 12px;
+  text-align: center;
+}
+
+.impactNum {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--phenix-rouge-orange);
+  display: block;
+}
+
+.impactLbl {
+  font-size: 12px;
+  color: var(--phenix-encre);
+  margin-top: 4px;
+  line-height: 1.4;
+  display: block;
+}
+
+.boutonPrimaire {
+  display: block;
+  background: var(--phenix-fond-sombre);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 12px;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+}
+
+.boutonPrimaire:hover {
+  opacity: 0.88;
+}
+
+.boutonSecondaire {
+  display: block;
+  background: var(--phenix-fond);
+  color: var(--phenix-encre);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: 12px;
+  border: 2px solid var(--phenix-encre);
+  text-align: center;
+  margin-top: 10px;
+  width: 100%;
+}
+
+.boutonSecondaire:hover {
+  background: #f5f5f5;
+}
+
+.confirmBox {
+  background: #f0faf0;
+  border: 2px solid #4caf50;
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: center;
+  margin: 24px 20px;
+}
+
+.confirmBox .check {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.confirmBox h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2b6f2b;
+  margin-bottom: 8px;
+}
+
+.confirmBox p {
+  font-size: 14px;
+  color: #555555;
+  line-height: 1.5;
+}

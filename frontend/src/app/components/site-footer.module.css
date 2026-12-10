@@ -1,0 +1,15 @@
+.pied {
+  background: var(--phenix-fond-sombre);
+  padding: 24px 20px;
+  text-align: center;
+  color: #aaaaaa;
+  font-size: 13px;
+  margin-top: auto;
+  line-height: 1.6;
+}
+
+.nom {
+  color: var(--phenix-jaune);
+  display: block;
+  margin-bottom: 4px;
+}

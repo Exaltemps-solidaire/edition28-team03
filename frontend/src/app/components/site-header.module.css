@@ -1,0 +1,98 @@
+.entete {
+  background: var(--phenix-fond);
+  border-bottom: 3px solid var(--phenix-jaune);
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logoLien {
+  display: flex;
+  align-items: center;
+}
+
+.bascule {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+}
+
+.barre {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background: var(--phenix-encre);
+  border-radius: 2px;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.barreCroix1 {
+  composes: barre;
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.barreCroix2 {
+  composes: barre;
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+.barreCroixMasquee {
+  composes: barre;
+  opacity: 0;
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  top: 61px;
+  background: var(--phenix-fond);
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+}
+
+.liste {
+  list-style: none;
+}
+
+.liste li {
+  border-bottom: 1px solid #ebebeb;
+}
+
+.liste li a {
+  display: block;
+  width: 100%;
+  padding: 18px 20px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--phenix-encre);
+}
+
+.liste li a:hover {
+  color: var(--phenix-rouge-orange);
+}
+
+.menuCta {
+  padding: 20px;
+}
+
+.boutonPrimaire {
+  display: block;
+  background: var(--phenix-fond-sombre);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  padding: 14px 32px;
+  border-radius: 12px;
+  text-align: center;
+}

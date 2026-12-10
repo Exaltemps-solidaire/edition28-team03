@@ -3,15 +3,23 @@ import { validerFormulaireContact } from "./validation";
 
 describe("validerFormulaireContact", () => {
   it("signale les champs obligatoires manquants", () => {
-    const erreurs = validerFormulaireContact({ nom: "", email: "", message: "" });
+    const erreurs = validerFormulaireContact({
+      type: "",
+      nom: "",
+      organisation: "",
+      email: "",
+      message: "",
+    });
+    expect(erreurs.type).toBeDefined();
     expect(erreurs.nom).toBeDefined();
     expect(erreurs.email).toBeDefined();
-    expect(erreurs.message).toBeDefined();
   });
 
-  it("ne signale aucune erreur quand tous les champs sont remplis", () => {
+  it("ne signale aucune erreur quand les champs obligatoires sont remplis", () => {
     const erreurs = validerFormulaireContact({
+      type: "mecene",
       nom: "Camille",
+      organisation: "",
       email: "camille@example.com",
       message: "Je souhaite soutenir Phénix.",
     });

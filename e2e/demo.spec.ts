@@ -2,32 +2,35 @@ import { expect, test } from "@playwright/test";
 
 // Démo du cas passant, de bout en bout. Chaque itération ajoute ses étapes (test.step).
 test("Démo : le cas passant", async ({ page }) => {
-  await test.step("J'ouvre l'application et je choisis d'incarner le mécène", async () => {
+  await test.step("J'ouvre l'application et je vois la page d'accueil de Phénix", async () => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: "Qui êtes-vous ?" })).toBeVisible();
-    await page.getByRole("button", { name: /Mécène/ }).click();
+    await expect(
+      page.getByRole("heading", { name: /Le sport pour chacun/ }),
+    ).toBeVisible();
   });
 
-  await test.step("Je vois la page d'accueil de Phénix", async () => {
-    await expect(page.getByAltText("Logo de l'association Phénix")).toBeVisible();
-    await expect(page.getByText("Phénix, déploie tes ailes !")).toBeVisible();
+  await test.step("Je clique sur Devenir partenaire et j'atteins la page mécène", async () => {
+    await page.getByRole("link", { name: "Devenir partenaire" }).click();
+    await expect(
+      page.getByRole("heading", { name: "À quoi sert votre soutien ?" }),
+    ).toBeVisible();
   });
 
-  await test.step("Je vois les chiffres clés de l'association", async () => {
-    await expect(page.getByText("Licenciés depuis la création")).toBeVisible();
+  await test.step("Je prends contact et j'atteins le formulaire", async () => {
+    await page.getByRole("link", { name: "✉️ Prendre contact avec Phénix" }).click();
+    await expect(page.getByLabel("Votre adresse e-mail")).toBeVisible();
   });
 
-  await test.step("Je clique sur Nous soutenir et j'atteins le formulaire de contact", async () => {
-    await page.getByRole("link", { name: "Nous soutenir" }).click();
-    await expect(page.getByLabel("E-mail")).toBeVisible();
+  await test.step("Je remplis le formulaire et j'atteins la confirmation", async () => {
+    await page.getByLabel("Vous êtes").selectOption("mecene");
+    await page.getByLabel("Votre nom").fill("Sophie Martin");
+    await page.getByLabel("Votre adresse e-mail").fill("sophie.martin@exemple.fr");
+    await page.getByRole("button", { name: "Envoyer mon message →" }).click();
+    await expect(page.getByRole("heading", { name: "Message envoyé !" })).toBeVisible();
   });
 
-  await test.step("Je change de rôle pour incarner la trésorière", async () => {
-    await page.getByRole("link", { name: "Changer de rôle" }).click();
-    await page.getByRole("button", { name: /Trésorière/ }).click();
-  });
-
-  await test.step("Je vois le tableau de bord et j'ajoute un événement", async () => {
+  await test.step("J'accède directement au back office en tant que trésorière et j'ajoute un événement", async () => {
+    await page.goto("/back-office");
     await expect(page.getByRole("heading", { name: "Tableau de bord" })).toBeVisible();
     await page.getByRole("link", { name: "Ajouter un événement" }).click();
     await page.getByLabel("Titre").fill("Sortie démo");
@@ -37,8 +40,8 @@ test("Démo : le cas passant", async ({ page }) => {
     await expect(page.getByText("Événement enregistré")).toBeVisible();
   });
 
-  await test.step("Je retrouve l'événement ajouté sur l'accueil", async () => {
-    await page.goto("/");
+  await test.step("Je retrouve l'événement ajouté dans l'agenda des activités", async () => {
+    await page.goto("/activites");
     await expect(page.getByText("Sortie démo")).toBeVisible();
   });
 });
