@@ -16,4 +16,9 @@ test("Démo : le cas passant", async ({ page }) => {
   await test.step("Je vois les chiffres clés de l'association", async () => {
     await expect(page.getByText("Licenciés depuis la création")).toBeVisible();
   });
+
+  await test.step("Je clique sur Nous soutenir et j'atteins le formulaire de contact", async () => {
+    await page.getByRole("link", { name: "Nous soutenir" }).click();
+    await expect(page.getByLabel("E-mail")).toBeVisible();
+  });
 });

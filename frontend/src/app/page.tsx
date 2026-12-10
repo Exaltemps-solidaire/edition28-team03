@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./page.module.css";
 
 const evenement = {
@@ -50,10 +51,9 @@ export default function Home() {
           </p>
         </article>
         <div className={styles.nousSoutenir}>
-          <button type="button" className={styles.boutonDesactive} disabled>
+          <Link href="/nous-soutenir" className={styles.boutonActive}>
             Nous soutenir
-          </button>
-          <p className={styles.note}>Disponible à la prochaine étape.</p>
+          </Link>
         </div>
       </main>
     </div>

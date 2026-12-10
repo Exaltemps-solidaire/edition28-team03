@@ -83,12 +83,43 @@ Le scénario de `PASSATION.md` décrit **2 clics** pour atteindre le formulaire 
     - `frontend/src/app/page.module.css` : styles de l'accroche et de la grille des chiffres clés (fond jaune, texte encre, contraste conforme) — support du critère de contenu.
     - `e2e/demo.spec.ts` : étapes de démo mises à jour pour le nouvel événement et ajout d'une étape sur les chiffres clés.
 
+## Itération 3 : Depuis l'accueil, le mécène atteint le formulaire de contact en 1 clic
+
+- **Temps restant annoncé avant cette itération** : d'abord 15 minutes (2026-12-10, ~15:2x) — jugé insuffisant pour un cycle complet (publication + tour de test seuls totalisent déjà 15 minutes), proposition de ne pas coder. Le développeur a ensuite annoncé 30 minutes : le cycle tient de nouveau (codage ≤10 + publication ~5 + tour de test 10 = 25 min, ~5 min de marge).
+- **Plan mis à jour** par rapport à la version précédente de ce fichier : les chiffres clés sont déjà sur l'accueil depuis l'itération 2, ils ne sont donc plus répétés sur cette nouvelle page.
+- **⚠️ Témoignage** : en l'absence de décision des cadreurs (point resté ouvert depuis l'itération 2), je retiens le témoignage **fictif et explicitement signalé comme tel**, conformément à la demande initiale de la passation — à corriger si les cadreurs tranchent pour un témoignage réel.
+- **Dans le périmètre** :
+  - Câblage du bouton « Nous soutenir » de l'accueil vers une nouvelle page unique (`frontend/src/app/nous-soutenir/page.tsx`).
+  - Cette page contient un témoignage fictif signalé comme tel, et le formulaire de contact en section (pas de navigation supplémentaire).
+  - Validation de base du formulaire (champs requis), dans une fonction testable séparée du balisage.
+- **Hors périmètre** : envoi réel du message (e-mail, stockage), back office, chiffres clés (déjà sur l'accueil).
+- **Critères d'acceptation** :
+  - Étant donné la page d'accueil, quand le mécène clique sur « Nous soutenir », alors il arrive en 1 clic sur une page contenant un témoignage et le formulaire de contact.
+  - Étant donné le formulaire de contact, quand un champ obligatoire est vide à la soumission, alors un message de validation s'affiche sans rien envoyer.
+  - Étant donné le témoignage affiché, quand on lit la page, alors une mention indique qu'il est fictif.
+- **Hypothèse de l'équipe couverte** : oui — « le mécène atteint le formulaire de contact en 1 clic depuis la page d'accueil ».
+- **Codage estimé** : 9 minutes
+- **Fichiers prévus** : `frontend/src/app/page.tsx` (câblage du bouton), `frontend/src/app/nous-soutenir/page.tsx` (nouveau), `frontend/src/app/nous-soutenir/page.module.css` (nouveau), `frontend/src/lib/validation.ts` (fonction de validation testable), `e2e/demo.spec.ts`
+- **Tests unitaires prévus** : 1 à 2, sur la fonction de validation du formulaire (champs requis manquants).
+- **Étapes ajoutées à la démo** : depuis l'accueil, cliquer sur « Nous soutenir », vérifier l'arrivée sur la page contenant le formulaire de contact.
+- **Bilan** :
+  - **Plan validé** le 2026-12-10 (« ok »), après un premier temps restant annoncé de 15 minutes jugé insuffisant, puis 30 minutes confirmées.
+  - Durée de codage réelle : environ 1 minute, sans dépassement.
+  - Critères d'acceptation : les 3 satisfaits (clic sur « Nous soutenir » → page `/nous-soutenir` avec témoignage et formulaire ; validation bloquant la soumission si un champ obligatoire est vide ; mention « Témoignage fictif, à titre d'exemple » affichée).
+  - Rien n'est reporté sur le périmètre de cette itération.
+  - Le harnais n'a rien bloqué ni refusé (aucune borne, `npm test` passant : 2 tests api + 2 tests frontend).
+  - **Modifications** :
+    - `frontend/src/lib/validation.ts` : fonction `validerFormulaireContact`, testable indépendamment du balisage — sert le critère de validation.
+    - `frontend/src/lib/validation.test.ts` : 2 tests unitaires (champs manquants / champs valides) — DoD point 2.
+    - `frontend/src/app/nous-soutenir/page.tsx` : nouvelle page avec témoignage fictif signalé et formulaire de contact contrôlé — sert les 3 critères.
+    - `frontend/src/app/nous-soutenir/page.module.css` : styles de la page (contraste vérifié : bouton en encre/blanc plutôt que rouge-orangé/blanc, insuffisant en AA).
+    - `frontend/src/app/page.tsx`, `frontend/src/app/page.module.css` : bouton « Nous soutenir » rendu cliquable (lien vers `/nous-soutenir`), suppression du style désactivé devenu inutile.
+    - `e2e/demo.spec.ts` : étape de démo ajoutée (clic sur « Nous soutenir », vérification du champ e-mail du formulaire).
+
 ## À venir
 
-1. Nous soutenir / formulaire de contact en 1 clic (plan détaillé ci-dessus dans la version précédente de ce fichier, à reprendre quand elle redevient prioritaire).
-2. Back office — tableau de bord et ajout d'un événement persistant (remplace l'événement en dur de l'accueil).
-3. Persistance réelle du formulaire de contact (stockage ou envoi), si le temps le permet.
-4. Témoignages : décision des cadreurs à obtenir (fictifs comme prévu par la passation, ou réels comme le reste du contenu) avant de les afficher.
-5. Écran « Qui êtes-vous ? » (sélection de persona sans connexion), à introduire quand le back office rend un écran dépendant d'un rôle nécessaire.
-6. Relecture d'accessibilité AA plus complète (contrastes, FALC) si le temps le permet.
-7. Itération de stabilisation finale pour le pitch, dès que le temps restant ne permet plus qu'une seule itération.
+1. Back office — tableau de bord et ajout d'un événement persistant (remplace l'événement en dur de l'accueil).
+2. Persistance réelle du formulaire de contact (stockage ou envoi), si le temps le permet.
+3. Écran « Qui êtes-vous ? » (sélection de persona sans connexion), à introduire quand le back office rend un écran dépendant d'un rôle nécessaire.
+4. Relecture d'accessibilité AA plus complète (contrastes, FALC) si le temps le permet.
+5. Itération de stabilisation finale pour le pitch, dès que le temps restant ne permet plus qu'une seule itération.
