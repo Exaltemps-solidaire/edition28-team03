@@ -156,9 +156,64 @@ Le scénario de `PASSATION.md` décrit **2 clics** pour atteindre le formulaire 
     - `adr.md` : entrée sur le choix de Postgres pour la persistance des événements.
     - `e2e/demo.spec.ts` : étapes d'ajout d'un événement et de vérification sur l'accueil (pas rejouées localement, voir ⚠️ ci-dessus).
 
+## Replanification après l'itération 4
+
+- **Temps restant annoncé** : 60 minutes, à la question posée le 2026-12-10 à 16:46.
+- **Durée du tour de test** : inchangée, 10 minutes (valeur par défaut).
+- **⚠️ Reprioritisation demandée par le développeur** (2026-12-10, ~16:53) : le développeur juge le squelette existant insuffisant et demande l'expérience complète du parcours décrit dans `passation/cadrage/7-prd.md` (« Qui êtes-vous ? », tableau de bord du back office), navigable avec des données simulées, plutôt que la persistance du formulaire de contact prévue ci-dessous. Validé par le développeur (« Remplacer ») après que je l'ai signalé comme plus gros qu'une itération de 10 minutes.
+- **❗️ Correction** : l'écran « Qui êtes-vous ? » n'est pas une fonctionnalité optionnelle différée (comme noté après l'itération 2) — le PRD (`7-prd.md`, section « Les utilisateurs : pas de connexion ») l'impose dès le lancement de l'application, pour tous les rôles du scénario.
+- **❓ Toujours en attente** : la maquette `Accueil — ordinateur.png` transmise en chemin local Windows, jamais reçue (ni lien, ni pièce jointe). Sur confirmation du développeur, ces 2 itérations sont codées sur la seule base de `passation/contexte/charte.md`, déjà appliquée aux pages existantes.
+- **✂️ Sortent de ce build** : la persistance réelle du formulaire de contact et la relecture d'accessibilité AA approfondie, reportées en « À venir ».
+
+## Itération 5 : Un visiteur choisit qui il incarne, et peut changer de rôle à tout moment
+
+- **Dans le périmètre** :
+  - Écran `/qui-etes-vous` : liste des personas du scénario (Camille, trésorière ; Julien, mécène), choix qui redirige vers l'écran pertinent pour ce rôle.
+  - Persona mémorisé (`localStorage`, simulé, sans connexion ni mot de passe) ; redirection automatique vers `/qui-etes-vous` tant qu'aucun rôle n'est choisi.
+  - Bandeau global (persona-provider) sur toutes les pages sauf l'écran de choix : rôle actif + lien « Changer de rôle ».
+- **Hors périmètre** : restriction d'accès par rôle (tout rôle peut visiter toute page, conforme à « pas de connexion »), personas supplémentaires hors scénario.
+- **Critères d'acceptation** :
+  - Étant donné un premier accès à l'application, quand aucun rôle n'a encore été choisi, alors l'écran « Qui êtes-vous ? » s'affiche avant toute autre page.
+  - Étant donné un rôle choisi, quand je navigue sur le site, alors un bandeau rappelle qui j'incarne et propose d'en changer.
+  - Étant donné le bandeau « Changer de rôle », quand j'y clique, alors je retourne à l'écran de choix sans perdre l'état de l'application.
+- **Hypothèse de l'équipe couverte** : aucune directement — condition imposée par le PRD pour que les parcours par rôle aient un sens, prépare le tableau de bord de l'itération 6.
+- **Codage estimé** : réalisé en ~4 minutes (fusionné avec l'itération 6 dans la même passe de codage, le développeur ayant validé l'ensemble du périmètre d'un coup).
+- **Bilan** :
+  - Durée de codage réelle : ~4 minutes au total pour les itérations 5 et 6 combinées, sans dépassement (loin des 8 minutes d'alarme).
+  - Critères d'acceptation : les 3 satisfaits (écran de choix au premier accès ; bandeau persistant avec les 2 rôles testés ; retour à l'écran de choix sans perte d'état, `localStorage` conservé).
+  - `npm test` passant (5 tests api + 4 tests frontend, dont 2 nouveaux sur `trouverPersona`), `tsc --noEmit` et `eslint` propres, aucune borne du contrat de déployabilité.
+  - Rien n'est reporté sur le périmètre de cette itération.
+  - **Modifications** :
+    - `frontend/src/lib/persona.ts` : liste des personas du scénario et fonction `trouverPersona`, testable — support des 3 critères.
+    - `frontend/src/lib/persona.test.ts` : 2 tests unitaires (persona trouvé / identifiant inconnu) — DoD point 2.
+    - `frontend/src/app/persona-provider.tsx`, `persona-provider.module.css` : contexte React du rôle actif, redirection vers `/qui-etes-vous` tant qu'aucun rôle n'est choisi, bandeau global — sert les 3 critères.
+    - `frontend/src/app/qui-etes-vous/page.tsx`, `page.module.css` : nouvel écran de choix de persona — sert le critère 1.
+    - `frontend/src/app/layout.tsx` : enveloppe l'application dans `PersonaProvider`.
+    - `e2e/demo.spec.ts` : la démo choisit désormais explicitement un rôle (mécène puis trésorière) avant les étapes existantes.
+
+## Itération 6 : La trésorière voit un tableau de bord avant d'ajouter un événement
+
+- **Dans le périmètre** :
+  - `/back-office` devient un tableau de bord : liste des événements publiés (le plus récent marqué « Affiché sur l'accueil »), bouton « Ajouter un événement ».
+  - Le formulaire d'ajout existant déménage en `/back-office/nouveau` (même logique, lien de retour mis à jour).
+- **Hors périmètre** : statut « à publier / publié » réel (pas de champ en base pour ça), édition ou suppression d'un événement, autres contenus que les événements au tableau de bord.
+- **Critères d'acceptation** :
+  - Étant donné le rôle trésorière choisi, quand j'arrive sur `/back-office`, alors je vois la liste des événements déjà publiés avant tout formulaire.
+  - Étant donné le tableau de bord, quand je clique sur « Ajouter un événement », alors j'atteins le formulaire d'ajout existant.
+  - Étant donné un événement ajouté, quand je reviens au tableau de bord, alors il apparaît dans la liste.
+- **Hypothèse de l'équipe couverte** : complète le scénario du PRD (« Tableau de bord du back office » comme premier écran de la trésorière), au-delà du formulaire seul livré en itération 4.
+- **Codage estimé** : voir itération 5 (réalisé dans la même passe).
+- **Bilan** :
+  - Critères d'acceptation : les 3 satisfaits (tableau de bord affiché en premier pour la trésorière ; navigation vers `/back-office/nouveau` ; nouvel événement visible après ajout, l'API `GET /api/v1/evenements` triant déjà du plus récent au plus ancien).
+  - **⚠️ Même limite qu'en itération 4** : non vérifié de bout en bout via la passerelle externe (`/api/*` → 8081), à confirmer par le développeur sur `$URL_PUBLIQUE`.
+  - Rien n'est reporté sur le périmètre de cette itération.
+  - **Modifications** :
+    - `frontend/src/app/back-office/page.tsx`, `page.module.css` : nouveau contenu, tableau de bord listant les événements via l'API — sert les critères 1 et 3.
+    - `frontend/src/app/back-office/nouveau/page.tsx`, `page.module.css` : déplacement du formulaire d'ajout (ex-`back-office/page.tsx`), titre et lien de retour mis à jour — sert le critère 2.
+    - `e2e/demo.spec.ts` : la démo passe désormais par le tableau de bord avant de remplir le formulaire.
+
 ## À venir
 
-1. Persistance réelle du formulaire de contact (stockage ou envoi), si le temps le permet.
-2. Écran « Qui êtes-vous ? » (sélection de persona sans connexion), à introduire quand le back office rend un écran dépendant d'un rôle nécessaire.
-3. Relecture d'accessibilité AA plus complète (contrastes, FALC) si le temps le permet.
-5. Itération de stabilisation finale pour le pitch, dès que le temps restant ne permet plus qu'une seule itération.
+1. Persistance réelle du formulaire de contact (stockage en base), reportée depuis la replanification de l'itération 4.
+2. Relecture d'accessibilité AA plus complète (contrastes, FALC), si le temps le permet.
+3. Itération de stabilisation finale pour le pitch (vérification bout-en-bout via `$URL_PUBLIQUE`, démo Playwright rejouée en ligne), dès que le temps restant ne permet plus qu'une seule itération.

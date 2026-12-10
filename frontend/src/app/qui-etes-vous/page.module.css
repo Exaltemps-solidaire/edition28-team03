@@ -1,0 +1,66 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 48px 24px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.titre {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--phenix-rouge-orange);
+}
+
+.sousTitre {
+  color: var(--phenix-encre);
+  max-width: 480px;
+}
+
+.liste {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+}
+
+.carte {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px;
+  border: 1px solid var(--phenix-jaune);
+  border-radius: 8px;
+  background: #ffffff;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.carte:hover,
+.carte:focus-visible {
+  border-color: var(--phenix-rouge-orange);
+}
+
+.nom {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--phenix-encre);
+}
+
+.role {
+  font-weight: 700;
+  color: var(--phenix-rouge-orange);
+}
+
+.description {
+  color: var(--phenix-encre);
+  line-height: 1.5;
+}

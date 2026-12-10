@@ -1,0 +1,16 @@
+.bandeau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 24px;
+  background: var(--phenix-encre);
+  color: #ffffff;
+  font-size: 14px;
+}
+
+.lien {
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+}
