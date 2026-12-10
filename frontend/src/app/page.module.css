@@ -1,0 +1,100 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.entete {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 24px;
+  background: var(--phenix-fond-sombre);
+  color: #ffffff;
+  text-align: center;
+}
+
+.logo {
+  border-radius: 8px;
+}
+
+.slogan {
+  font-style: italic;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 48px 24px;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.titre {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--phenix-rouge-orange);
+  text-align: center;
+}
+
+.evenement {
+  width: 100%;
+  border: 1px solid var(--phenix-jaune);
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.evenementTitre {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--phenix-encre);
+}
+
+.evenementDate {
+  font-weight: 700;
+  color: var(--phenix-rouge-orange);
+}
+
+.evenementDescription {
+  color: var(--phenix-encre);
+  line-height: 1.5;
+}
+
+.nousSoutenir {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.boutonDesactive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 128px;
+  border: 1px solid var(--phenix-encre);
+  background: #ffffff;
+  color: var(--phenix-encre);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.note {
+  font-size: 14px;
+  color: var(--phenix-encre);
+}
