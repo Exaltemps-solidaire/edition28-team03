@@ -230,8 +230,30 @@ Le scénario de `PASSATION.md` décrit **2 clics** pour atteindre le formulaire 
     - `frontend/src/app/back-office/nouveau/page.tsx` : renommage du composant (`BackOffice` → `AjouterEvenement`) pour lever une confusion de nom avec le tableau de bord ; aucun changement de comportement (le routage `/back-office` ↔ `/back-office/nouveau` était déjà correct).
     - `e2e/demo.spec.ts` : assertion du titre de l'accueil mise à jour.
 
+## Itération 8 : L'en-tête et le hero de l'accueil reprennent fidèlement la maquette fournie
+
+- **❗️ Hors du format habituel** : comme l'itération 7, demande du développeur en cours de hackathon à partir de la maquette HTML qu'il avait fournie — l'agent n'avait alors repris qu'une partie de cette maquette (accroche, 1 carte, planning) sans en discuter le périmètre avec le développeur, ce qui avait été signalé comme un manquement. Cette itération corrige le tir sur l'en-tête et le hero ; le reste de la maquette (équipe, témoignages nommés, actualités, partenaires, bloc soutien+contact, footer complet, menu mobile étendu) reste hors périmètre, faute de temps (✂️, ~30 minutes restantes annoncées par le développeur avant la fin du build).
+- **Dans le périmètre** :
+  - Palette (flamme/soleil/crème/encre), polices Atkinson Hyperlegible et Bricolage Grotesque auto-hébergées via `next/font/google` (pas de CDN Google à l'exécution : la CSP du gabarit nginx n'a donc rien à autoriser de plus, contrairement au risque signalé en itération 7).
+  - En-tête : barre d'accessibilité (taille du texte A−/A+), logo réel (`/logo.png`, inchangé), navigation en pilules vers les pages existantes du site, bouton « Nous soutenir » vers `/don`.
+  - Hero : étiquette, titre « Déploie tes ailes. » sur deux lignes avec « ailes » en couleur flamme, texte d'intro et CTA repris de la maquette (« Voir le planning de la semaine » en ancre `#planning`, « Nous contacter » vers `/contact`), chiffres clés existants (7 / 2× / 4) restylés, collage de 3 blocs photo fictifs + badge « Tous en mouvement » (aucune photo réelle, conforme à la règle de l'association), bandeau défilant (ticker) des sports.
+- **Hors périmètre** (✂️, reporté) : équipe, témoignages (Chantal/Eliott/Emilie), actualités, partenaires, bloc soutien+contact, footer complet, menu mobile étendu avec icônes et barre d'actions rapides — toute la suite de la maquette fournie, à répartir en itérations futures si le temps du hackathon le permet encore.
+- **Codage estimé** : 10 minutes au plus.
+- **Bilan** :
+  - Durée de codage réelle : ~3 minutes, sans dépassement.
+  - `npm test` (5 tests api + 4 tests frontend), `tsc --noEmit`, `eslint` et `./scripts/verifier-deployabilite.sh` passants, aucune borne.
+  - Le reste de l'accueil (mission, planning, témoignage, appel partenaires) garde l'ancienne palette jaune/orange : une rupture visuelle assumée entre le hero et la suite de la page tant que les itérations suivantes n'auront pas repris le reste de la maquette.
+  - **Modifications** :
+    - `frontend/src/app/globals.css` : nouveaux jetons de couleur de la maquette, classes `texteGrand`/`texteTresGrand` pour la taille du texte, police de corps par défaut.
+    - `frontend/src/app/layout.tsx` : chargement de `Atkinson_Hyperlegible` et `Bricolage_Grotesque` via `next/font/google`.
+    - `frontend/src/app/components/site-header.tsx`, `site-header.module.css` : réécriture de l'en-tête (barre d'accessibilité, nav en pilules, bouton « Nous soutenir »).
+    - `frontend/src/app/page.tsx`, `page.module.css` : réécriture du hero (titre, CTA, chiffres clés, collage de photos fictives, badge, ticker).
+
 ## À venir
 
-1. Persistance réelle du formulaire de contact (stockage en base), reportée depuis la replanification de l'itération 4.
-2. Relecture d'accessibilité AA plus complète (contrastes, FALC), si le temps le permet.
-3. Itération de stabilisation finale pour le pitch (vérification bout-en-bout via `$URL_PUBLIQUE`, démo Playwright rejouée en ligne), dès que le temps restant ne permet plus qu'une seule itération.
+Avec ~30 minutes annoncées avant la fin du build au moment de l'itération 8, la priorité bascule sur la stabilisation : les points 1 à 4 ci-dessous ne seront repris que si le développeur annonce du temps supplémentaire.
+
+1. Reste de la maquette fournie, par tranche : activités (3 cartes) + planning restylé ; équipe + témoignages ; actualités + partenaires ; bloc soutien+contact + footer complet + menu mobile étendu.
+2. Persistance réelle du formulaire de contact (stockage en base), reportée depuis la replanification de l'itération 4.
+3. Relecture d'accessibilité AA plus complète (contrastes, FALC), si le temps le permet.
+4. Itération de stabilisation finale pour le pitch (vérification bout-en-bout via `$URL_PUBLIQUE`, démo Playwright rejouée en ligne) — **prochaine itération recommandée**, vu le temps restant annoncé.

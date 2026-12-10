@@ -1,13 +1,44 @@
+.barreAccessibilite {
+  background: var(--phenix-encre-vive);
+  color: var(--phenix-creme);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 20px;
+  font-size: 13px;
+}
+
+.barreAccessibilite button {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 2px solid var(--phenix-creme);
+  background: transparent;
+  color: var(--phenix-creme);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.boutonPlus {
+  background: var(--phenix-soleil) !important;
+  border-color: var(--phenix-soleil) !important;
+  color: var(--phenix-encre-vive) !important;
+}
+
 .entete {
-  background: var(--phenix-fond);
-  border-bottom: 3px solid var(--phenix-jaune);
-  padding: 12px 20px;
+  background: var(--phenix-creme);
+  border-bottom: 3px solid var(--phenix-soleil);
+  padding: 14px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   position: sticky;
   top: 0;
   z-index: 10;
+  flex-wrap: wrap;
 }
 
 .logoLien {
@@ -15,33 +46,88 @@
   align-items: center;
 }
 
+.nav {
+  display: none;
+  width: 100%;
+  order: 3;
+}
+
+.navOuvert {
+  display: block;
+}
+
+.nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 16px;
+  background: var(--phenix-encre-vive);
+  border-radius: 20px;
+  padding: 10px;
+}
+
+.nav a {
+  display: block;
+  padding: 14px 16px;
+  color: var(--phenix-creme);
+  border-radius: 999px;
+}
+
+.nav a:hover {
+  background: var(--phenix-encre-2);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.boutonSoutenir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--phenix-flamme);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 999px;
+}
+
 .bascule {
-  background: none;
+  background: var(--phenix-encre-vive);
   border: none;
+  border-radius: 14px;
+  width: 44px;
+  height: 44px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
-  padding: 4px;
 }
 
 .barre {
   display: block;
-  width: 24px;
-  height: 3px;
-  background: var(--phenix-encre);
+  width: 20px;
+  height: 2.5px;
+  background: var(--phenix-creme);
   border-radius: 2px;
   transition: transform 0.15s, opacity 0.15s;
 }
 
 .barreCroix1 {
   composes: barre;
-  transform: rotate(45deg) translate(5px, 5px);
+  transform: rotate(45deg) translate(4px, 4px);
 }
 
 .barreCroix2 {
   composes: barre;
-  transform: rotate(-45deg) translate(5px, -5px);
+  transform: rotate(-45deg) translate(4px, -4px);
 }
 
 .barreCroixMasquee {
@@ -49,50 +135,33 @@
   opacity: 0;
 }
 
-.menu {
-  position: fixed;
-  inset: 0;
-  top: 61px;
-  background: var(--phenix-fond);
-  z-index: 9;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow-y: auto;
-}
+@media (min-width: 860px) {
+  .barreAccessibilite {
+    justify-content: center;
+  }
 
-.liste {
-  list-style: none;
-}
+  .nav {
+    display: block;
+    width: auto;
+    order: 0;
+  }
 
-.liste li {
-  border-bottom: 1px solid #ebebeb;
-}
+  .nav ul {
+    flex-direction: row;
+    background: none;
+    border-radius: 0;
+    padding: 0;
+  }
 
-.liste li a {
-  display: block;
-  width: 100%;
-  padding: 18px 20px;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--phenix-encre);
-}
+  .nav a {
+    color: var(--phenix-encre-vive);
+  }
 
-.liste li a:hover {
-  color: var(--phenix-rouge-orange);
-}
+  .nav a:hover {
+    background: var(--phenix-peche);
+  }
 
-.menuCta {
-  padding: 20px;
-}
-
-.boutonPrimaire {
-  display: block;
-  background: var(--phenix-fond-sombre);
-  color: #ffffff;
-  font-size: 17px;
-  font-weight: 700;
-  padding: 14px 32px;
-  border-radius: 12px;
-  text-align: center;
+  .bascule {
+    display: none;
+  }
 }

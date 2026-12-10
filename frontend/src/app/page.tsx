@@ -11,36 +11,79 @@ export default function Accueil() {
       <SiteHeader />
       <div className={styles.defilement}>
         <section className={styles.hero}>
-          <span className={styles.heroEtiquette}>Sport adapté · Pays d&apos;Aix</span>
-          <h1 className={styles.heroTitre}>
-            Déploie tes ailes.
-          </h1>
-          <p className={styles.heroTexte}>
-            Phénix accompagne les personnes en situation de handicap mental ou
-            atteintes de troubles psychiques grâce au sport et aux loisirs.
-          </p>
-          <Link href="/don" className={commun.boutonPrimaire}>
-            ❤️ Faire un don
-          </Link>
-          <Link href="/mecene" className={commun.boutonSecondaire}>
-            Devenir partenaire
-          </Link>
+          <div className={styles.heroTexteBloc}>
+            <span className={styles.heroEtiquette}>Sports et loisirs adaptés · Pays d&apos;Aix</span>
+            <h1 className={styles.heroTitre}>
+              Déploie <br />
+              tes <span>ailes</span>.
+            </h1>
+            <p className={styles.heroTexte}>
+              Du sport et des sorties pour les personnes en situation de handicap
+              mental ou psychique. Chacun à son rythme, tous ensemble.
+            </p>
+            <div className={styles.heroCtas}>
+              <Link href="#planning" className={styles.boutonEncre}>
+                Voir le planning de la semaine
+              </Link>
+              <Link href="/contact" className={styles.boutonContour}>
+                Nous contacter
+              </Link>
+            </div>
+            <dl className={styles.stats}>
+              <div>
+                <dt>7</dt>
+                <dd>années d&apos;existence</dd>
+              </div>
+              <div>
+                <dt>2×</dt>
+                <dd>plus de bénéficiaires en 2024</dd>
+              </div>
+              <div>
+                <dt>4</dt>
+                <dd>activités proposées</dd>
+              </div>
+            </dl>
+          </div>
+          <div className={styles.collage}>
+            <div
+              className={styles.photo1}
+              role="img"
+              aria-label="Photo : sportif en action (visuel fictif, aucune photo réelle de bénéficiaire)"
+            >
+              Photo : sportif en action
+            </div>
+            <div
+              className={styles.photo2}
+              role="img"
+              aria-label="Photo : sortie (visuel fictif)"
+            >
+              Photo : sortie
+            </div>
+            <div
+              className={styles.photo3}
+              role="img"
+              aria-label="Photo : groupe (visuel fictif)"
+            >
+              Photo : groupe
+            </div>
+            <div className={styles.badge} aria-hidden="true">
+              Tous
+              <br />
+              en
+              <br />
+              mouvement
+            </div>
+          </div>
         </section>
 
-        <section className={styles.stats}>
-          <div className={styles.stat}>
-            <span className={styles.statNum}>7</span>
-            <span className={styles.statLbl}>années d&apos;existence</span>
-          </div>
-          <div className={styles.stat}>
-            <span className={styles.statNum}>2×</span>
-            <span className={styles.statLbl}>plus de bénéficiaires en 2024</span>
-          </div>
-          <div className={styles.stat}>
-            <span className={styles.statNum}>4</span>
-            <span className={styles.statLbl}>activités proposées</span>
-          </div>
-        </section>
+        <div className={styles.ticker} aria-hidden="true">
+          <span>
+            Natation ✦ Football ✦ Athlétisme ✦ Badminton ✦ Tennis de table ✦
+            Pétanque ✦ Triathlon inclusif ✦ Danse ✦ Cardio ✦ Natation ✦
+            Football ✦ Athlétisme ✦ Badminton ✦ Tennis de table ✦ Pétanque ✦
+            Triathlon inclusif ✦ Danse ✦ Cardio ✦{" "}
+          </span>
+        </div>
 
         <section className={commun.section}>
           <span className={commun.label}>Notre mission</span>

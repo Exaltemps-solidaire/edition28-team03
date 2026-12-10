@@ -5,10 +5,29 @@
   --phenix-encre: #2b211c;
   --phenix-fond: #ffffff;
   --phenix-fond-sombre: #111111;
+
+  /* Palette de la maquette fournie par le développeur (header + hero) */
+  --phenix-creme: #fff8f0;
+  --phenix-encre-vive: #1b1035;
+  --phenix-encre-2: #2c2150;
+  --phenix-flamme: #d63e14;
+  --phenix-soleil: #ffc23d;
+  --phenix-peche: #ffe3d2;
+  --phenix-peche-sombre: #8a2608;
+  --phenix-muted: #4a4060;
+  --phenix-muted-sur-encre: #e4ddf2;
 }
 
 html {
   height: 100%;
+}
+
+html.texteGrand {
+  font-size: 112%;
+}
+
+html.texteTresGrand {
+  font-size: 126%;
 }
 
 html,
@@ -23,7 +42,7 @@ body {
   flex-direction: column;
   color: var(--phenix-encre);
   background: var(--phenix-fond);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--police-texte), Arial, Helvetica, sans-serif;
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
