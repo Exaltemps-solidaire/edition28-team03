@@ -1,12 +1,15 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 
-const evenement = {
-  titre: "Entraînement de football adapté",
-  date: "Tous les lundis",
-  description:
-    "Un entraînement hebdomadaire ouvert aux sportifs de Phénix, encadré par nos éducateurs spécialisés.",
+type Evenement = {
+  id: number;
+  titre: string;
+  date: string;
+  description: string;
 };
 
 const chiffresCles = [
@@ -17,6 +20,19 @@ const chiffresCles = [
 ];
 
 export default function Home() {
+  const [evenement, setEvenement] = useState<Evenement | null>(null);
+  const [chargement, setChargement] = useState(true);
+
+  useEffect(() => {
+    fetch("/api/v1/evenements")
+      .then((reponse) => (reponse.ok ? reponse.json() : []))
+      .then((evenements: Evenement[]) => {
+        setEvenement(evenements[0] ?? null);
+        setChargement(false);
+      })
+      .catch(() => setChargement(false));
+  }, []);
+
   return (
     <div className={styles.page}>
       <header className={styles.entete}>
@@ -43,13 +59,19 @@ export default function Home() {
           ))}
         </ul>
         <h1 className={styles.titre}>Un événement à venir</h1>
-        <article className={styles.evenement}>
-          <p className={styles.evenementTitre}>{evenement.titre}</p>
-          <p className={styles.evenementDate}>{evenement.date}</p>
-          <p className={styles.evenementDescription}>
-            {evenement.description}
-          </p>
-        </article>
+        {evenement ? (
+          <article className={styles.evenement}>
+            <p className={styles.evenementTitre}>{evenement.titre}</p>
+            <p className={styles.evenementDate}>{evenement.date}</p>
+            <p className={styles.evenementDescription}>
+              {evenement.description}
+            </p>
+          </article>
+        ) : (
+          !chargement && (
+            <p className={styles.note}>Aucun événement à venir pour le moment.</p>
+          )
+        )}
         <div className={styles.nousSoutenir}>
           <Link href="/nous-soutenir" className={styles.boutonActive}>
             Nous soutenir
