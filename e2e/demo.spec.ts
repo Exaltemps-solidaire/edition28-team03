@@ -10,6 +10,10 @@ test("Démo : le cas passant", async ({ page }) => {
   await test.step("Je vois la page d'accueil de Phénix et son événement", async () => {
     await expect(page.getByAltText("Logo de l'association Phénix")).toBeVisible();
     await expect(page.getByText("Phénix, déploie tes ailes !")).toBeVisible();
-    await expect(page.getByText("Sortie natation adaptée")).toBeVisible();
+    await expect(page.getByText("Entraînement de football adapté")).toBeVisible();
+  });
+
+  await test.step("Je vois les chiffres clés de l'association", async () => {
+    await expect(page.getByText("Licenciés depuis la création")).toBeVisible();
   });
 });

@@ -51,28 +51,44 @@ Le scénario de `PASSATION.md` décrit **2 clics** pour atteindre le formulaire 
     - `podman-compose.yml` : ajouté à la racine, réseau `core-network`, ports 8080/8081 (recette de déploiement du serveur).
     - `e2e/demo.spec.ts` : ajoute l'étape de vérification de la page d'accueil à la démo.
 
-## Itération 2 : Depuis l'accueil, le mécène atteint le formulaire de contact en 1 clic
+## Itération 2 : La page d'accueil reprend la palette exacte du logo et un contenu fidèle au site réel
 
+- **⚠️ Reprioritisation** : remplace l'itération « Nous soutenir / formulaire de contact » initialement prévue en 2ᵉ position, suite aux retours de l'équipe après le tour de test de l'itération 1 (reprendre `assophenix.fr` pour le contenu, reprendre le logo pour la charte). L'itération « Nous soutenir » est reportée en 3ᵉ position, voir « À venir ». À valider par les cadreurs.
 - **Dans le périmètre** :
-  - Câblage du bouton « Nous soutenir » de l'accueil vers une nouvelle page unique.
-  - Nouvelle page (`frontend/src/app/nous-soutenir/page.tsx`) : chiffres clés factices, témoignage **explicitement signalé comme fictif**, et le formulaire de contact en section de la même page (pas de navigation supplémentaire).
-  - Validation de base du formulaire (champs requis), dans une fonction testable séparée du balisage.
-- **Hors périmètre** : envoi réel du message (e-mail, stockage), back office, ajout d'événement.
+  - Remplacement des couleurs approximées de `contexte/charte.md` par la palette extraite pixel par pixel du logo (`passation/contexte/logo.png`) : jaune `#FDCA00`, orange `#F08B34`, rouge-orangé `#E85F32`.
+  - Accroche réelle de l'association en page d'accueil (« Une association de sports et loisirs adaptés », texte de présentation), reprise d'`assophenix.fr`.
+  - Quatre chiffres clés affichés sur le vrai site (licenciés depuis la création, projets réalisés, établissements partenaires, % de sourires), avec des valeurs d'exemple en attendant les vrais chiffres de l'association.
+  - Remplacement de l'événement inventé par une activité réelle du calendrier hebdomadaire du site actuel (ex. l'entraînement de foot du lundi).
+- **Hors périmètre** (✂️, ne tient pas dans le temps restant) : calendrier complet, page équipe, témoignages (voir point ⚠️ ci-dessous), partenaires, blog, navigation multi-pages.
+- **⚠️ Point non traité, à trancher par les cadreurs** : les témoignages du vrai site citent des personnes réelles à propos du handicap de leurs proches ; la passation demandait des témoignages fictifs pour cette raison précise. Je ne les reprends pas tels quels dans cette itération, malgré la demande de fidélité.
 - **Critères d'acceptation** :
-  - Étant donné la page d'accueil, quand le mécène clique sur « Nous soutenir », alors il arrive en 1 clic sur une page contenant les chiffres clés, le témoignage et le formulaire de contact.
-  - Étant donné le formulaire de contact, quand un champ obligatoire est vide à la soumission, alors un message de validation s'affiche sans rien envoyer.
-  - Étant donné le témoignage affiché, quand on lit la page, alors une mention indique qu'il est fictif.
-- **Hypothèse de l'équipe couverte** : oui — « le mécène atteint le formulaire de contact en 1 clic depuis la page d'accueil » (mesure directe, sous réserve de la fusion des deux écrans, voir point ⚠️ ci-dessus).
-- **Codage estimé** : 9 minutes
-- **Fichiers prévus** : `frontend/src/app/page.tsx` (câblage du bouton), `frontend/src/app/nous-soutenir/page.tsx` (nouveau), `frontend/src/lib/validation.ts` (fonction de validation testable), `frontend/src/app/globals.css` (ajustements)
-- **Tests unitaires prévus** : 1 à 2, sur la fonction de validation du formulaire (champs requis manquants).
-- **Étapes ajoutées à la démo** : depuis l'accueil, cliquer sur « Nous soutenir », vérifier l'arrivée sur la page contenant le formulaire de contact.
-- **Bilan** : _à remplir en fin d'itération (durée de codage réelle, dépassement éventuel, fait, reporté, modifications fichier par fichier)_
+  - Étant donné la page d'accueil, quand on inspecte les couleurs utilisées, alors elles correspondent à la palette extraite du logo (jaune `#FDCA00`, orange `#F08B34`, rouge-orangé `#E85F32`).
+  - Étant donné la page d'accueil, quand un visiteur la lit, alors il voit l'accroche réelle de l'association et les 4 chiffres clés du site actuel.
+  - Étant donné l'événement affiché, quand un visiteur le lit, alors il correspond à une activité réelle du calendrier de l'association, pas à une donnée inventée.
+- **Hypothèse de l'équipe couverte** : aucune directement — prépare toujours l'écran que l'itération 3 mesurera.
+- **Codage estimé** : 8 minutes
+- **Fichiers prévus** : `frontend/src/app/globals.css` (palette), `frontend/src/app/page.tsx` (contenu), `frontend/src/app/page.module.css` (styles des chiffres clés), `e2e/demo.spec.ts` (mise à jour des assertions)
+- **Tests unitaires prévus** : 0 — toujours une itération de contenu et de style, pas de logique métier nouvelle.
+- **Étapes ajoutées à la démo** : vérifier la présence de l'accroche réelle et des chiffres clés sur la page d'accueil.
+- **Bilan** :
+  - **Temps restant annoncé avant cette itération** : 30 minutes (2026-12-10, ~15:16).
+  - Durée de codage réelle : moins d'1 minute, sans dépassement.
+  - Critères d'acceptation : les 3 satisfaits (palette du logo appliquée ; accroche réelle et 4 chiffres clés visibles ; événement réel « Entraînement de football adapté, tous les lundis » remplace l'événement inventé).
+  - Les 4 chiffres clés sont des **valeurs d'exemple** (250+, 30+, 15+, 100%) : les vrais chiffres n'ont pas pu être extraits des widgets Elementor du site réel dans le budget de cette itération. Reporté si l'équipe fournit les vrais chiffres.
+  - Témoignages du vrai site non repris (voir ⚠️ ci-dessus), en attente de décision des cadreurs.
+  - Le harnais n'a rien bloqué ni refusé (aucune borne, `npm test` passant).
+  - **Modifications** :
+    - `frontend/src/app/globals.css` : palette remplacée par les couleurs extraites du logo (jaune `#fdca00`, orange `#f08b34`, rouge-orangé `#e85f32`) — sert le critère de palette.
+    - `frontend/src/app/page.tsx` : ajoute l'accroche réelle de l'association et les 4 chiffres clés ; remplace l'événement inventé par l'entraînement de football hebdomadaire réel — sert les critères de contenu et d'événement réel.
+    - `frontend/src/app/page.module.css` : styles de l'accroche et de la grille des chiffres clés (fond jaune, texte encre, contraste conforme) — support du critère de contenu.
+    - `e2e/demo.spec.ts` : étapes de démo mises à jour pour le nouvel événement et ajout d'une étape sur les chiffres clés.
 
 ## À venir
 
-1. Back office — tableau de bord et ajout d'un événement persistant (remplace l'événement en dur de l'accueil).
-2. Persistance réelle du formulaire de contact (stockage ou envoi), si le temps le permet.
-3. Écran « Qui êtes-vous ? » (sélection de persona sans connexion), à introduire quand le back office rend un écran dépendant d'un rôle nécessaire.
-4. Relecture d'accessibilité AA plus complète (contrastes, FALC) si le temps le permet.
-5. Itération de stabilisation finale pour le pitch, dès que le temps restant ne permet plus qu'une seule itération.
+1. Nous soutenir / formulaire de contact en 1 clic (plan détaillé ci-dessus dans la version précédente de ce fichier, à reprendre quand elle redevient prioritaire).
+2. Back office — tableau de bord et ajout d'un événement persistant (remplace l'événement en dur de l'accueil).
+3. Persistance réelle du formulaire de contact (stockage ou envoi), si le temps le permet.
+4. Témoignages : décision des cadreurs à obtenir (fictifs comme prévu par la passation, ou réels comme le reste du contenu) avant de les afficher.
+5. Écran « Qui êtes-vous ? » (sélection de persona sans connexion), à introduire quand le back office rend un écran dépendant d'un rôle nécessaire.
+6. Relecture d'accessibilité AA plus complète (contrastes, FALC) si le temps le permet.
+7. Itération de stabilisation finale pour le pitch, dès que le temps restant ne permet plus qu'une seule itération.

@@ -26,6 +26,41 @@
   font-weight: 600;
 }
 
+.accroche {
+  font-size: 16px;
+  max-width: 480px;
+}
+
+.chiffresCles {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  list-style: none;
+}
+
+.chiffre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 8px;
+  background: var(--phenix-jaune);
+}
+
+.chiffreValeur {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--phenix-encre);
+}
+
+.chiffreLabel {
+  font-size: 14px;
+  color: var(--phenix-encre);
+  text-align: center;
+}
+
 .main {
   flex: 1;
   display: flex;

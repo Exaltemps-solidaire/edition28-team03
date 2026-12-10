@@ -2,11 +2,18 @@ import Image from "next/image";
 import styles from "./page.module.css";
 
 const evenement = {
-  titre: "Sortie natation adaptée",
-  date: "18 janvier 2027",
+  titre: "Entraînement de football adapté",
+  date: "Tous les lundis",
   description:
-    "Une après-midi piscine ouverte aux sportifs de Phénix, encadrée par nos éducateurs spécialisés.",
+    "Un entraînement hebdomadaire ouvert aux sportifs de Phénix, encadré par nos éducateurs spécialisés.",
 };
+
+const chiffresCles = [
+  { valeur: "250+", label: "Licenciés depuis la création" },
+  { valeur: "30+", label: "Projets réalisés" },
+  { valeur: "15+", label: "Établissements partenaires" },
+  { valeur: "100%", label: "De sourires" },
+];
 
 export default function Home() {
   return (
@@ -21,8 +28,19 @@ export default function Home() {
           priority
         />
         <p className={styles.slogan}>Phénix, déploie tes ailes !</p>
+        <p className={styles.accroche}>
+          Une association de sports et loisirs adaptés dans le Pays d&apos;Aix.
+        </p>
       </header>
       <main className={styles.main}>
+        <ul className={styles.chiffresCles}>
+          {chiffresCles.map((chiffre) => (
+            <li key={chiffre.label} className={styles.chiffre}>
+              <p className={styles.chiffreValeur}>{chiffre.valeur}</p>
+              <p className={styles.chiffreLabel}>{chiffre.label}</p>
+            </li>
+          ))}
+        </ul>
         <h1 className={styles.titre}>Un événement à venir</h1>
         <article className={styles.evenement}>
           <p className={styles.evenementTitre}>{evenement.titre}</p>
