@@ -207,6 +207,111 @@
   margin-top: 16px;
 }
 
+.cartesActivites {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.carteActivite {
+  border-radius: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carteActivite h3 {
+  font-family: var(--police-titres), Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.carteActivite p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.carteNum {
+  font-family: var(--police-titres), Arial, sans-serif;
+  font-weight: 800;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.carteFleche {
+  margin-top: auto;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.carteBlanche {
+  background: var(--phenix-fond);
+  border: 2px solid #ebebeb;
+  color: var(--phenix-encre-vive);
+}
+
+.carteBlanche p {
+  color: var(--phenix-muted);
+}
+
+.carteBlanche .carteNum {
+  background: var(--phenix-peche);
+  color: var(--phenix-flamme);
+}
+
+.carteBlanche .carteFleche {
+  color: var(--phenix-flamme);
+}
+
+.carteSoleil {
+  background: var(--phenix-soleil);
+  color: var(--phenix-encre-vive);
+}
+
+.carteSoleil .carteNum {
+  background: var(--phenix-encre-vive);
+  color: var(--phenix-soleil);
+}
+
+.carteSoleil .carteFleche {
+  color: var(--phenix-encre-vive);
+}
+
+.carteEncre {
+  background: var(--phenix-encre-vive);
+  color: var(--phenix-creme);
+}
+
+.carteEncre p {
+  color: var(--phenix-muted-sur-encre);
+}
+
+.carteEncre .carteNum {
+  background: var(--phenix-flamme);
+  color: var(--phenix-creme);
+}
+
+.carteEncre .carteFleche {
+  color: var(--phenix-soleil);
+}
+
+@media (min-width: 760px) {
+  .cartesActivites {
+    flex-direction: row;
+  }
+
+  .carteActivite {
+    flex: 1 1 0;
+  }
+}
+
 @media (min-width: 760px) {
   .hero {
     flex-direction: row;

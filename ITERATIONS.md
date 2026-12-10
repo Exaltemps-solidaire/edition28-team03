@@ -249,11 +249,27 @@ Le scénario de `PASSATION.md` décrit **2 clics** pour atteindre le formulaire 
     - `frontend/src/app/components/site-header.tsx`, `site-header.module.css` : réécriture de l'en-tête (barre d'accessibilité, nav en pilules, bouton « Nous soutenir »).
     - `frontend/src/app/page.tsx`, `page.module.css` : réécriture du hero (titre, CTA, chiffres clés, collage de photos fictives, badge, ticker).
 
+## Itération 9 : Les cartes d'activités et le planning reprennent la palette de la maquette
+
+- **❗️ Hors du format habituel**, comme les itérations 7 et 8 : demande du développeur en cours de hackathon, tranche suivante de la maquette fournie (voir itération 8).
+- **Dans le périmètre** :
+  - Section activités (`#activites`) : 3 cartes recolorées (blanche/soleil/encre) avec numéro 01-02-03, copie alignée sur la maquette (« Trois façons de bouger avec nous »), styles propres à l'accueil (pas de changement sur `commun.module.css`, donc aucun impact sur `/activites` ni `/mecene`, qui réutilisent les mêmes classes partagées).
+  - Planning (`#planning`) : fond et accents recolorés (encre vive / soleil / flamme) à la place de l'ancien jaune/fond-sombre ; données et comportement inchangés.
+- **Hors périmètre** (✂️, reporté) : équipe, témoignages, actualités, partenaires, bloc soutien+contact, footer complet, menu mobile étendu.
+- **Codage estimé** : 10 minutes au plus.
+- **Bilan** :
+  - Durée de codage réelle : ~1 minute, sans dépassement.
+  - `npm test`, `tsc --noEmit`, `eslint` et `./scripts/verifier-deployabilite.sh` passants, aucune borne.
+  - **Modifications** :
+    - `frontend/src/app/page.tsx` : section activités réécrite (3 cartes recolorées, ancres `#activites`/`#planning`), copie alignée sur la maquette.
+    - `frontend/src/app/page.module.css` : nouvelles classes locales pour les 3 variantes de carte (blanche/soleil/encre).
+    - `frontend/src/app/components/planning-semaine.module.css` : jetons de couleur remplacés par la palette de la maquette.
+
 ## À venir
 
-Avec ~30 minutes annoncées avant la fin du build au moment de l'itération 8, la priorité bascule sur la stabilisation : les points 1 à 4 ci-dessous ne seront repris que si le développeur annonce du temps supplémentaire.
+Avec ~30 minutes annoncées avant la fin du build au moment de l'itération 9, la priorité reste la stabilisation : les points 1 à 4 ci-dessous ne seront repris que si le développeur annonce du temps supplémentaire.
 
-1. Reste de la maquette fournie, par tranche : activités (3 cartes) + planning restylé ; équipe + témoignages ; actualités + partenaires ; bloc soutien+contact + footer complet + menu mobile étendu.
+1. Reste de la maquette fournie, par tranche : équipe + témoignages ; actualités + partenaires ; bloc soutien+contact + footer complet + menu mobile étendu.
 2. Persistance réelle du formulaire de contact (stockage en base), reportée depuis la replanification de l'itération 4.
 3. Relecture d'accessibilité AA plus complète (contrastes, FALC), si le temps le permet.
 4. Itération de stabilisation finale pour le pitch (vérification bout-en-bout via `$URL_PUBLIQUE`, démo Playwright rejouée en ligne) — **prochaine itération recommandée**, vu le temps restant annoncé.

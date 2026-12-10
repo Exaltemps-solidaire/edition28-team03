@@ -1,6 +1,6 @@
 .planning {
-  background: var(--phenix-fond-sombre);
-  border-radius: 20px;
+  background: var(--phenix-encre-vive);
+  border-radius: 32px;
   padding: 24px 16px;
   margin-top: 20px;
 }
@@ -25,9 +25,9 @@
 }
 
 .onglet[aria-pressed="true"] {
-  background: var(--phenix-jaune);
-  border-color: var(--phenix-jaune);
-  color: var(--phenix-fond-sombre);
+  background: var(--phenix-soleil);
+  border-color: var(--phenix-soleil);
+  color: var(--phenix-encre-vive);
 }
 
 .jourTitre {
@@ -53,7 +53,7 @@
 }
 
 .heure {
-  color: var(--phenix-jaune);
+  color: var(--phenix-soleil);
   font-weight: 700;
   font-size: 15px;
 }
@@ -71,7 +71,7 @@
 
 .tag {
   align-self: flex-start;
-  background: var(--phenix-rouge-orange);
+  background: var(--phenix-flamme);
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;

@@ -85,37 +85,36 @@ export default function Accueil() {
           </span>
         </div>
 
-        <section className={commun.section}>
+        <section id="activites" className={commun.section}>
           <span className={commun.label}>Notre mission</span>
-          <h2 className={commun.titre}>Phénix, déploie tes ailes !</h2>
+          <h2 className={commun.titre}>Trois façons de bouger avec nous</h2>
           <p>
-            Affiliée à la Fédération Française du Sport Adapté, Phénix propose
-            des activités sportives, culturelles et de loisirs adaptées à
-            Aix-en-Provence et ses environs.
+            Pour les sportifs, leurs familles et les établissements qui les
+            accompagnent, affiliés à la Fédération Française du Sport Adapté.
           </p>
-          <div className={commun.cartes}>
-            <Link href="/activites" className={commun.carte}>
-              <div className={commun.carteIcone}>⚽</div>
-              <h3>Ateliers &amp; club sportif</h3>
-              <p>Football, natation, activités en groupe — cycles de 7 séances.</p>
-              <div className={commun.carteFleche}>Voir les activités →</div>
+          <div className={styles.cartesActivites}>
+            <Link href="/activites" className={`${styles.carteActivite} ${styles.carteBlanche}`}>
+              <span className={styles.carteNum}>01</span>
+              <h3>Groupes de pratique sportive</h3>
+              <p>Football, natation, vélo, badminton, pétanque… en loisir ou en compétition.</p>
+              <span className={styles.carteFleche}>Voir les activités →</span>
             </Link>
-            <Link href="/activites" className={commun.carte}>
-              <div className={commun.carteIcone}>🗓️</div>
-              <h3>Sorties loisirs</h3>
+            <Link href="/activites" className={`${styles.carteActivite} ${styles.carteSoleil}`}>
+              <span className={styles.carteNum}>02</span>
+              <h3>Sorties de loisirs</h3>
               <p>Un samedi sur deux, dans tout le Pays d&apos;Aix. Programme à jour.</p>
-              <div className={commun.carteFleche}>Voir le planning →</div>
+              <span className={styles.carteFleche}>Voir le planning →</span>
             </Link>
-            <Link href="/contact" className={commun.carte}>
-              <div className={commun.carteIcone}>🏢</div>
+            <Link href="/contact" className={`${styles.carteActivite} ${styles.carteEncre}`}>
+              <span className={styles.carteNum}>03</span>
               <h3>En établissement médico-social</h3>
               <p>Des cycles d&apos;activité physique adaptée animés chez vous, en ESAT, FAM, foyer ou GEM.</p>
-              <div className={commun.carteFleche}>Construire un projet →</div>
+              <span className={styles.carteFleche}>Construire un projet →</span>
             </Link>
           </div>
         </section>
 
-        <section className={commun.section}>
+        <section id="planning" className={commun.section}>
           <span className={commun.label}>Saison 2025/2026</span>
           <h2 className={commun.titre}>Le planning de la semaine</h2>
           <PlanningSemaine />
