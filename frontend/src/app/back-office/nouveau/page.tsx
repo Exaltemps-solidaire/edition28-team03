@@ -8,7 +8,7 @@ type FormulaireEvenement = { titre: string; date: string; description: string };
 
 const formInitial: FormulaireEvenement = { titre: "", date: "", description: "" };
 
-export default function BackOffice() {
+export default function AjouterEvenement() {
   const [form, setForm] = useState<FormulaireEvenement>(formInitial);
   const [erreurs, setErreurs] = useState<string[]>([]);
   const [confirmation, setConfirmation] = useState(false);

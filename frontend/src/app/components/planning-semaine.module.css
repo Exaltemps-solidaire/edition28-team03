@@ -1,0 +1,81 @@
+.planning {
+  background: var(--phenix-fond-sombre);
+  border-radius: 20px;
+  padding: 24px 16px;
+  margin-top: 20px;
+}
+
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.onglet {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid #4a4a4a;
+  background: transparent;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.onglet[aria-pressed="true"] {
+  background: var(--phenix-jaune);
+  border-color: var(--phenix-jaune);
+  color: var(--phenix-fond-sombre);
+}
+
+.jourTitre {
+  color: #cccccc;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.seances {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.seance {
+  background: #222222;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.heure {
+  color: var(--phenix-jaune);
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.sport {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.lieu {
+  color: #cccccc;
+  font-size: 13px;
+}
+
+.tag {
+  align-self: flex-start;
+  background: var(--phenix-rouge-orange);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-top: 4px;
+}

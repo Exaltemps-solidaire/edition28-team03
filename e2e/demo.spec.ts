@@ -5,7 +5,7 @@ test("Démo : le cas passant", async ({ page }) => {
   await test.step("J'ouvre l'application et je vois la page d'accueil de Phénix", async () => {
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: /Le sport pour chacun/ }),
+      page.getByRole("heading", { name: /Déploie tes ailes/ }),
     ).toBeVisible();
   });
 

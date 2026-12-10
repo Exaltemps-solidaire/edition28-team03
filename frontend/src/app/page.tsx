@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "./components/site-header";
 import { SiteFooter } from "./components/site-footer";
+import { PlanningSemaine } from "./components/planning-semaine";
 import commun from "./components/commun.module.css";
 import styles from "./page.module.css";
 
@@ -12,9 +13,7 @@ export default function Accueil() {
         <section className={styles.hero}>
           <span className={styles.heroEtiquette}>Sport adapté · Pays d&apos;Aix</span>
           <h1 className={styles.heroTitre}>
-            Le sport pour chacun,
-            <br />
-            dans le Pays d&apos;Aix
+            Déploie tes ailes.
           </h1>
           <p className={styles.heroTexte}>
             Phénix accompagne les personnes en situation de handicap mental ou
@@ -64,7 +63,19 @@ export default function Accueil() {
               <p>Un samedi sur deux, dans tout le Pays d&apos;Aix. Programme à jour.</p>
               <div className={commun.carteFleche}>Voir le planning →</div>
             </Link>
+            <Link href="/contact" className={commun.carte}>
+              <div className={commun.carteIcone}>🏢</div>
+              <h3>En établissement médico-social</h3>
+              <p>Des cycles d&apos;activité physique adaptée animés chez vous, en ESAT, FAM, foyer ou GEM.</p>
+              <div className={commun.carteFleche}>Construire un projet →</div>
+            </Link>
           </div>
+        </section>
+
+        <section className={commun.section}>
+          <span className={commun.label}>Saison 2025/2026</span>
+          <h2 className={commun.titre}>Le planning de la semaine</h2>
+          <PlanningSemaine />
         </section>
 
         <section className={`${commun.section} ${commun.sectionClaire}`}>
